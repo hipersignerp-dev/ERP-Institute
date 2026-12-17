@@ -1,0 +1,98 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Integration",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "integration_name",
+   "label": "Integration",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "category",
+   "label": "Category",
+   "fieldtype": "Select",
+   "options": "Messaging\nPayments\nCalendar & Meetings\nLearning\nDevices\nAccounting",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "description",
+   "label": "Description",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "col_50",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enabled",
+   "label": "Enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Not Configured\nConfigured - Untested\nTested OK\nError",
+   "default": "Not Configured",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_tested",
+   "label": "Last Tested",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "config_notes",
+   "label": "Notes (no secrets here)",
+   "fieldtype": "Small Text",
+   "description": "Store API keys in site_config.json / ERPNext integration settings, never in this field."
+  }
+ ],
+ "istable": 0,
+ "issingle": 0,
+ "is_submittable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Director",
+   "read": 1
+  }
+ ],
+ "autoname": "field:integration_name",
+ "show_title_field_in_link": 0,
+ "field_order": [
+  "integration_name",
+  "category",
+  "description",
+  "col_50",
+  "enabled",
+  "status",
+  "last_tested",
+  "config_notes"
+ ]
+}

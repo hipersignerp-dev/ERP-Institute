@@ -1,0 +1,175 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Settings",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "sec_1",
+   "fieldtype": "Section Break",
+   "label": "Institute Profile"
+  },
+  {
+   "fieldname": "institute_name",
+   "label": "Institute Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "default": "Hipersign Institute"
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company"
+  },
+  {
+   "fieldname": "contact_email",
+   "label": "Contact Email",
+   "fieldtype": "Data",
+   "options": "Email"
+  },
+  {
+   "fieldname": "contact_phone",
+   "label": "Phone",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "col_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "current_academic_year",
+   "label": "Current Academic Year",
+   "fieldtype": "Link",
+   "options": "Institute Academic Year"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "default": "INR"
+  },
+  {
+   "fieldname": "sec_3",
+   "fieldtype": "Section Break",
+   "label": "Academic Rules"
+  },
+  {
+   "fieldname": "attendance_threshold",
+   "label": "Attendance Threshold (%)",
+   "fieldtype": "Percent",
+   "default": 75
+  },
+  {
+   "fieldname": "pass_percentage",
+   "label": "Pass Percentage",
+   "fieldtype": "Percent",
+   "default": 40
+  },
+  {
+   "fieldname": "col_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "grade_scale",
+   "label": "Grade Scale (JSON: min% → grade)",
+   "fieldtype": "Small Text",
+   "default": "[[90,\"A+\"],[80,\"A\"],[70,\"B+\"],[60,\"B\"],[50,\"C\"],[40,\"D\"],[0,\"F\"]]"
+  },
+  {
+   "fieldname": "sec_5",
+   "fieldtype": "Section Break",
+   "label": "Fees & Accounting"
+  },
+  {
+   "fieldname": "overdue_after_days",
+   "label": "Fee Overdue After (days from admission)",
+   "fieldtype": "Int",
+   "default": 60
+  },
+  {
+   "fieldname": "create_payment_entry",
+   "label": "Create ERPNext Payment Entry on receipt submit",
+   "fieldtype": "Check",
+   "default": 0,
+   "description": "Needs the three accounts below. Leave off until Accounts are configured."
+  },
+  {
+   "fieldname": "fee_income_account",
+   "label": "Fee Income Account",
+   "fieldtype": "Link",
+   "options": "Account",
+   "depends_on": "create_payment_entry"
+  },
+  {
+   "fieldname": "receipt_bank_account",
+   "label": "Default Receipt Account",
+   "fieldtype": "Link",
+   "options": "Account",
+   "depends_on": "create_payment_entry"
+  },
+  {
+   "fieldname": "fee_customer_group",
+   "label": "Student Customer Group",
+   "fieldtype": "Link",
+   "options": "Customer Group",
+   "depends_on": "create_payment_entry"
+  }
+ ],
+ "istable": 0,
+ "issingle": 1,
+ "is_submittable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Admin",
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Institute Director",
+   "read": 1
+  },
+  {
+   "role": "Institute Principal",
+   "read": 1
+  },
+  {
+   "role": "Institute Accountant",
+   "read": 1
+  }
+ ],
+ "field_order": [
+  "sec_1",
+  "institute_name",
+  "company",
+  "contact_email",
+  "contact_phone",
+  "col_2",
+  "current_academic_year",
+  "currency",
+  "sec_3",
+  "attendance_threshold",
+  "pass_percentage",
+  "col_4",
+  "grade_scale",
+  "sec_5",
+  "overdue_after_days",
+  "create_payment_entry",
+  "fee_income_account",
+  "receipt_bank_account",
+  "fee_customer_group"
+ ]
+}

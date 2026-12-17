@@ -1,0 +1,27 @@
+{
+ "doctype": "Report",
+ "name": "Admission Conversion",
+ "report_name": "Admission Conversion",
+ "ref_doctype": "Institute Enquiry",
+ "report_type": "Query Report",
+ "is_standard": "Yes",
+ "module": "Institute ERP",
+ "query": "select e.source as `Source::130`, count(*) as `Enquiries:Int:100`, sum(e.stage='Admitted') as `Admitted:Int:100`, round(sum(e.stage='Admitted')/count(*)*100,1) as `Conversion %:Percent:110` from `tabInstitute Enquiry` e group by e.source order by 2 desc",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Institute Admin"
+  },
+  {
+   "role": "Institute Director"
+  },
+  {
+   "role": "Institute Principal"
+  },
+  {
+   "role": "Admission Counsellor"
+  }
+ ]
+}

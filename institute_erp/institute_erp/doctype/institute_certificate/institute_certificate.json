@@ -1,0 +1,158 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Certificate",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "student",
+   "label": "Student",
+   "fieldtype": "Link",
+   "options": "Institute Student",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "student_name",
+   "label": "Student Name",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "fetch_from": "student.student_name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "course_name",
+   "label": "Course",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "fetch_from": "student.course_name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch",
+   "fieldtype": "Link",
+   "options": "Institute Branch",
+   "read_only": 1,
+   "fetch_from": "student.branch",
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Institute (Company)",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1,
+   "fetch_from": "student.company"
+  },
+  {
+   "fieldname": "col_47",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "certificate_type",
+   "label": "Type",
+   "fieldtype": "Select",
+   "options": "Course Completion\nTraining Completion\nParticipation\nAchievement",
+   "default": "Course Completion",
+   "reqd": 1
+  },
+  {
+   "fieldname": "issue_date",
+   "label": "Issue Date",
+   "fieldtype": "Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Valid\nRevoked",
+   "default": "Valid",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "verification_url",
+   "label": "Verification URL",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "options": "URL"
+  }
+ ],
+ "istable": 0,
+ "issingle": 0,
+ "is_submittable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Institute Director",
+   "read": 1,
+   "write": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Institute Principal",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Institute Student",
+   "read": 1
+  },
+  {
+   "role": "Institute Parent",
+   "read": 1
+  }
+ ],
+ "autoname": "HSI-.YYYY.-.####",
+ "title_field": "student_name",
+ "show_title_field_in_link": 1,
+ "field_order": [
+  "student",
+  "student_name",
+  "course_name",
+  "branch",
+  "company",
+  "col_47",
+  "certificate_type",
+  "issue_date",
+  "status",
+  "verification_url"
+ ]
+}

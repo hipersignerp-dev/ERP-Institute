@@ -1,0 +1,379 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Student",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "student_name",
+   "label": "Full Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gender",
+   "label": "Gender",
+   "fieldtype": "Select",
+   "options": "\nMale\nFemale\nOther"
+  },
+  {
+   "fieldname": "dob",
+   "label": "Date of Birth",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "mobile",
+   "label": "Mobile",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "options": "Phone",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "email",
+   "label": "Email",
+   "fieldtype": "Data",
+   "options": "Email"
+  },
+  {
+   "fieldname": "user",
+   "label": "Portal User",
+   "fieldtype": "Link",
+   "options": "User",
+   "description": "Links this student to a portal login",
+   "search_index": 1
+  },
+  {
+   "fieldname": "col_33",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Active\nOn Leave\nSuspended\nCompleted\nDropped",
+   "default": "Active",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "academic_year",
+   "label": "Academic Year",
+   "fieldtype": "Link",
+   "options": "Institute Academic Year"
+  },
+  {
+   "fieldname": "admission",
+   "label": "Admission",
+   "fieldtype": "Link",
+   "options": "Institute Admission",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "admission_date",
+   "label": "Admission Date",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "sec_34",
+   "fieldtype": "Section Break",
+   "label": "Course & Batch"
+  },
+  {
+   "fieldname": "course",
+   "label": "Course",
+   "fieldtype": "Link",
+   "options": "Institute Course",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "course_name",
+   "label": "Course Name",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "fetch_from": "course.course_name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "batch",
+   "label": "Batch",
+   "fieldtype": "Link",
+   "options": "Institute Batch",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "batch_name",
+   "label": "Batch Name",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "fetch_from": "batch.batch_name"
+  },
+  {
+   "fieldname": "col_35",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch",
+   "fieldtype": "Link",
+   "options": "Institute Branch",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Institute (Company)",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1,
+   "fetch_from": "branch.company",
+   "search_index": 1
+  },
+  {
+   "fieldname": "sec_36",
+   "fieldtype": "Section Break",
+   "label": "Personal"
+  },
+  {
+   "fieldname": "place",
+   "label": "Location",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "qualification",
+   "label": "Qualification",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "address",
+   "label": "Address",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "col_37",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "guardian_name",
+   "label": "Guardian",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "guardian_mobile",
+   "label": "Guardian Mobile",
+   "fieldtype": "Data",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "guardian_user",
+   "label": "Parent Portal User",
+   "fieldtype": "Link",
+   "options": "User",
+   "search_index": 1
+  },
+  {
+   "fieldname": "sec_38",
+   "fieldtype": "Section Break",
+   "label": "Fees"
+  },
+  {
+   "fieldname": "total_fee",
+   "label": "Total Fee",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "discount",
+   "label": "Discount",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_39",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "paid",
+   "label": "Paid",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "balance",
+   "label": "Balance",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fee_status",
+   "label": "Fee Status",
+   "fieldtype": "Select",
+   "options": "Pending\nPartial\nPaid",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sec_40",
+   "fieldtype": "Section Break",
+   "label": "Performance"
+  },
+  {
+   "fieldname": "attendance_percent",
+   "label": "Attendance %",
+   "fieldtype": "Percent",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "average_score",
+   "label": "Average Score %",
+   "fieldtype": "Percent",
+   "read_only": 1
+  }
+ ],
+ "istable": 0,
+ "issingle": 0,
+ "is_submittable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Institute Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Institute Director",
+   "read": 1,
+   "write": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Institute Principal",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Admission Counsellor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Institute Accountant",
+   "read": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Institute Trainer",
+   "read": 1
+  },
+  {
+   "role": "Placement Officer",
+   "read": 1
+  },
+  {
+   "role": "Institute HR Manager",
+   "read": 1
+  },
+  {
+   "role": "Institute Student",
+   "read": 1
+  },
+  {
+   "role": "Institute Parent",
+   "read": 1
+  }
+ ],
+ "autoname": "format:STU{#####}",
+ "title_field": "student_name",
+ "search_fields": "student_name,mobile,course_name",
+ "show_title_field_in_link": 1,
+ "field_order": [
+  "student_name",
+  "gender",
+  "dob",
+  "mobile",
+  "email",
+  "user",
+  "col_33",
+  "status",
+  "academic_year",
+  "admission",
+  "admission_date",
+  "sec_34",
+  "course",
+  "course_name",
+  "batch",
+  "batch_name",
+  "col_35",
+  "branch",
+  "company",
+  "sec_36",
+  "place",
+  "qualification",
+  "address",
+  "col_37",
+  "guardian_name",
+  "guardian_mobile",
+  "guardian_user",
+  "sec_38",
+  "total_fee",
+  "discount",
+  "col_39",
+  "paid",
+  "balance",
+  "fee_status",
+  "sec_40",
+  "attendance_percent",
+  "average_score"
+ ]
+}

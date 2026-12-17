@@ -1,0 +1,303 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Admission",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "enquiry",
+   "label": "Enquiry",
+   "fieldtype": "Link",
+   "options": "Institute Enquiry",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "applicant_name",
+   "label": "Applicant Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "dob",
+   "label": "Date of Birth",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "gender",
+   "label": "Gender",
+   "fieldtype": "Select",
+   "options": "\nMale\nFemale\nOther"
+  },
+  {
+   "fieldname": "mobile",
+   "label": "Mobile",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "options": "Phone",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "email",
+   "label": "Email",
+   "fieldtype": "Data",
+   "options": "Email"
+  },
+  {
+   "fieldname": "col_27",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "course",
+   "label": "Course",
+   "fieldtype": "Link",
+   "options": "Institute Course",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "batch",
+   "label": "Batch",
+   "fieldtype": "Link",
+   "options": "Institute Batch",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch",
+   "fieldtype": "Link",
+   "options": "Institute Branch",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Institute (Company)",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1,
+   "fetch_from": "branch.company",
+   "search_index": 1
+  },
+  {
+   "fieldname": "admission_date",
+   "label": "Admission Date",
+   "fieldtype": "Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Verification Status",
+   "fieldtype": "Select",
+   "options": "Application Submitted\nDocuments Verified\nRejected",
+   "default": "Application Submitted",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sec_28",
+   "fieldtype": "Section Break",
+   "label": "Personal & Guardian"
+  },
+  {
+   "fieldname": "place",
+   "label": "Location",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "qualification",
+   "label": "Previous Qualification",
+   "fieldtype": "Select",
+   "options": "\nPlus Two\nB.Com\nB.A\nB.Sc\nBBA\nDiploma\nITI\nB.Tech\nM.Com\nSSLC"
+  },
+  {
+   "fieldname": "address",
+   "label": "Address",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "col_29",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "guardian_name",
+   "label": "Guardian Name",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "guardian_mobile",
+   "label": "Guardian Mobile",
+   "fieldtype": "Data",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "sec_30",
+   "fieldtype": "Section Break",
+   "label": "Fee"
+  },
+  {
+   "fieldname": "discount",
+   "label": "Discount",
+   "fieldtype": "Currency",
+   "default": 0
+  },
+  {
+   "fieldname": "total_fee",
+   "label": "Fee Payable",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_31",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "student",
+   "label": "Student",
+   "fieldtype": "Link",
+   "options": "Institute Student",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "Amended From",
+   "fieldtype": "Link",
+   "options": "Institute Admission",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sec_32",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "documents",
+   "label": "Documents",
+   "fieldtype": "Table",
+   "options": "Institute Admission Document"
+  }
+ ],
+ "istable": 0,
+ "issingle": 0,
+ "is_submittable": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Institute Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Institute Director",
+   "read": 1,
+   "write": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Institute Principal",
+   "read": 1,
+   "write": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Admission Counsellor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Institute Accountant",
+   "read": 1
+  }
+ ],
+ "autoname": "ADM-.#####",
+ "title_field": "applicant_name",
+ "show_title_field_in_link": 1,
+ "field_order": [
+  "enquiry",
+  "applicant_name",
+  "dob",
+  "gender",
+  "mobile",
+  "email",
+  "col_27",
+  "course",
+  "batch",
+  "branch",
+  "company",
+  "admission_date",
+  "status",
+  "sec_28",
+  "place",
+  "qualification",
+  "address",
+  "col_29",
+  "guardian_name",
+  "guardian_mobile",
+  "sec_30",
+  "discount",
+  "total_fee",
+  "col_31",
+  "student",
+  "amended_from",
+  "sec_32",
+  "documents"
+ ]
+}

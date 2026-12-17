@@ -1,0 +1,24 @@
+{
+ "doctype": "Report",
+ "name": "Branch Comparison",
+ "report_name": "Branch Comparison",
+ "ref_doctype": "Institute Student",
+ "report_type": "Query Report",
+ "is_standard": "Yes",
+ "module": "Institute ERP",
+ "query": "select s.branch as `Branch:Link/Institute Branch:140`, count(*) as `Students:Int:90`, sum(s.total_fee) as `Billed:Currency:120`, sum(s.paid) as `Collected:Currency:120`, sum(s.balance) as `Outstanding:Currency:120`, round(avg(s.attendance_percent),1) as `Avg Attendance %:Percent:120` from `tabInstitute Student` s group by s.branch",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Institute Admin"
+  },
+  {
+   "role": "Institute Director"
+  },
+  {
+   "role": "Institute Principal"
+  }
+ ]
+}

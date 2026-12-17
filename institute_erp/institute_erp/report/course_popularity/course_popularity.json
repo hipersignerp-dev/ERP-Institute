@@ -1,0 +1,24 @@
+{
+ "doctype": "Report",
+ "name": "Course Popularity",
+ "report_name": "Course Popularity",
+ "ref_doctype": "Institute Student",
+ "report_type": "Query Report",
+ "is_standard": "Yes",
+ "module": "Institute ERP",
+ "query": "select s.course_name as `Course::240`, count(*) as `Students:Int:90`, sum(s.status='Active') as `Active:Int:80`, sum(s.total_fee) as `Billed:Currency:120`, sum(s.paid) as `Collected:Currency:120` from `tabInstitute Student` s group by s.course_name order by 2 desc",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Institute Admin"
+  },
+  {
+   "role": "Institute Director"
+  },
+  {
+   "role": "Institute Principal"
+  }
+ ]
+}

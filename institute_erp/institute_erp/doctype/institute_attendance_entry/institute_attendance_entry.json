@@ -1,0 +1,47 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Attendance Entry",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "student",
+   "label": "Student",
+   "fieldtype": "Link",
+   "options": "Institute Student",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "student_name",
+   "label": "Student Name",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "fetch_from": "student.student_name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Present\nAbsent\nLate\nLeave",
+   "default": "Present",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "istable": 1,
+ "issingle": 0,
+ "is_submittable": 0,
+ "permissions": [],
+ "field_order": [
+  "student",
+  "student_name",
+  "status"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "doctype": "Report",
+ "name": "Outstanding Fees",
+ "report_name": "Outstanding Fees",
+ "ref_doctype": "Institute Student",
+ "report_type": "Query Report",
+ "is_standard": "Yes",
+ "module": "Institute ERP",
+ "query": "select s.name as `Student:Link/Institute Student:110`, s.student_name as `Name::170`, s.course_name as `Course::200`, s.branch as `Branch:Link/Institute Branch:110`, s.total_fee as `Total:Currency:110`, s.paid as `Paid:Currency:110`, s.balance as `Outstanding:Currency:120`, s.admission_date as `Admitted:Date:100`, datediff(curdate(), s.admission_date) as `Days Since Admission:Int:90`, s.mobile as `Mobile::120` from `tabInstitute Student` s where s.balance > 0 and s.status in ('Active','On Leave') order by s.balance desc",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Institute Admin"
+  },
+  {
+   "role": "Institute Director"
+  },
+  {
+   "role": "Institute Accountant"
+  },
+  {
+   "role": "Institute Principal"
+  }
+ ]
+}

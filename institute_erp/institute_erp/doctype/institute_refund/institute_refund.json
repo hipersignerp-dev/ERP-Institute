@@ -1,0 +1,144 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Refund",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "student",
+   "label": "Student",
+   "fieldtype": "Link",
+   "options": "Institute Student",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "payment",
+   "label": "Against Receipt",
+   "fieldtype": "Link",
+   "options": "Institute Fee Payment",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch",
+   "fieldtype": "Link",
+   "options": "Institute Branch",
+   "read_only": 1,
+   "fetch_from": "student.branch",
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Institute (Company)",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1,
+   "fetch_from": "student.company"
+  },
+  {
+   "fieldname": "col_44",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "refund_date",
+   "label": "Refund Date",
+   "fieldtype": "Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "label": "Refund Amount",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reason",
+   "label": "Reason",
+   "fieldtype": "Small Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "Amended From",
+   "fieldtype": "Link",
+   "options": "Institute Refund",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "istable": 0,
+ "issingle": 0,
+ "is_submittable": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Institute Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Institute Director",
+   "read": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Institute Accountant",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ],
+ "autoname": "RFD-.#####",
+ "show_title_field_in_link": 0,
+ "field_order": [
+  "student",
+  "payment",
+  "branch",
+  "company",
+  "col_44",
+  "refund_date",
+  "amount",
+  "reason",
+  "amended_from"
+ ]
+}

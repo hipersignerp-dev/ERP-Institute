@@ -1,0 +1,125 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Inventory Item",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "item_name",
+   "label": "Item",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "item_type",
+   "label": "Type",
+   "fieldtype": "Select",
+   "options": "ASSET\nCONS",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "category",
+   "label": "Category",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col_45",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stock",
+   "label": "In Stock",
+   "fieldtype": "Int",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reorder_level",
+   "label": "Reorder Level",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "unit_value",
+   "label": "Unit Value",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch",
+   "fieldtype": "Link",
+   "options": "Institute Branch",
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Institute (Company)",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1,
+   "fetch_from": "branch.company"
+  }
+ ],
+ "istable": 0,
+ "issingle": 0,
+ "is_submittable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Director",
+   "read": 1
+  },
+  {
+   "role": "Institute Principal",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Institute Accountant",
+   "read": 1
+  },
+  {
+   "role": "Institute HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "autoname": "ITM-.#####",
+ "title_field": "item_name",
+ "show_title_field_in_link": 1,
+ "field_order": [
+  "item_name",
+  "item_type",
+  "category",
+  "col_45",
+  "stock",
+  "reorder_level",
+  "unit_value",
+  "branch",
+  "company"
+ ]
+}

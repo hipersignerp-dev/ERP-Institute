@@ -1,0 +1,12 @@
+{
+ "doctype": "Print Format",
+ "name": "Institute Certificate",
+ "doc_type": "Institute Certificate",
+ "module": "Institute ERP",
+ "standard": "Yes",
+ "custom_format": 1,
+ "print_format_type": "Jinja",
+ "html": "<div style=\"font-family:Inter,Arial,sans-serif;max-width:720px;margin:auto;border:3px double #1E1B4B;border-radius:10px;padding:40px;text-align:center\">\n<div style=\"font-weight:800;font-size:22px;color:#1E1B4B\">{{ frappe.db.get_single_value('Institute Settings','institute_name') }}</div>\n<div style=\"color:#6B6B86;font-size:13px;margin-bottom:22px\">Certificate of {{ doc.certificate_type }}</div>\n<div style=\"font-size:13px;color:#6B6B86\">This is to certify that</div>\n<div style=\"font-size:28px;font-weight:800;color:#1E1B4B;margin:8px 0\">{{ doc.student_name }}</div>\n<div style=\"font-size:13px;color:#6B6B86\">has successfully completed</div><div style=\"font-size:18px;font-weight:700;margin:6px 0\">{{ doc.course_name }}</div>\n<div style=\"margin-top:30px;font-size:11px;color:#6B6B86\">Certificate No: {{ doc.name }} &middot; Issued {{ frappe.format(doc.issue_date, {'fieldtype':'Date'}) }}<br>\nVerify at: {{ doc.verification_url }}</div></div>",
+ "default_print_language": "en",
+ "disabled": 0
+}

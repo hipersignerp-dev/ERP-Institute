@@ -1,0 +1,211 @@
+{
+ "doctype": "Workspace",
+ "name": "Institute ERP",
+ "label": "Institute ERP",
+ "title": "Institute ERP",
+ "module": "Institute ERP",
+ "public": 1,
+ "icon": "education",
+ "is_hidden": 0,
+ "sequence_id": 1,
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Institute ERP</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open Institute Workspace\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Students\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Enquiries\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admissions\", \"col\": 3}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fee Payments\", \"col\": 3}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Batches\", \"col\": 3}}, {\"id\": \"s6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Attendance\", \"col\": 3}}, {\"id\": \"s7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Exams\", \"col\": 3}}, {\"id\": \"s8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Courses\", \"col\": 3}}, {\"id\": \"s9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Certificates\", \"col\": 3}}, {\"id\": \"s10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Placements\", \"col\": 3}}, {\"id\": \"s11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Settings\", \"col\": 3}}, {\"id\": \"h2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports</b></span>\", \"col\": 12}}]",
+ "shortcuts": [
+  {
+   "label": "Open Institute Workspace",
+   "type": "URL",
+   "link_to": null,
+   "url": "/institute-erp"
+  },
+  {
+   "label": "Students",
+   "type": "DocType",
+   "link_to": "Institute Student",
+   "url": null,
+   "doc_view": "List"
+  },
+  {
+   "label": "Enquiries",
+   "type": "DocType",
+   "link_to": "Institute Enquiry",
+   "url": null,
+   "doc_view": "List"
+  },
+  {
+   "label": "Admissions",
+   "type": "DocType",
+   "link_to": "Institute Admission",
+   "url": null,
+   "doc_view": "List"
+  },
+  {
+   "label": "Fee Payments",
+   "type": "DocType",
+   "link_to": "Institute Fee Payment",
+   "url": null,
+   "doc_view": "List"
+  },
+  {
+   "label": "Batches",
+   "type": "DocType",
+   "link_to": "Institute Batch",
+   "url": null,
+   "doc_view": "List"
+  },
+  {
+   "label": "Attendance",
+   "type": "DocType",
+   "link_to": "Institute Attendance",
+   "url": null,
+   "doc_view": "List"
+  },
+  {
+   "label": "Exams",
+   "type": "DocType",
+   "link_to": "Institute Exam",
+   "url": null,
+   "doc_view": "List"
+  },
+  {
+   "label": "Courses",
+   "type": "DocType",
+   "link_to": "Institute Course",
+   "url": null,
+   "doc_view": "List"
+  },
+  {
+   "label": "Certificates",
+   "type": "DocType",
+   "link_to": "Institute Certificate",
+   "url": null,
+   "doc_view": "List"
+  },
+  {
+   "label": "Placements",
+   "type": "DocType",
+   "link_to": "Institute Placement",
+   "url": null,
+   "doc_view": "List"
+  },
+  {
+   "label": "Settings",
+   "type": "DocType",
+   "link_to": "Institute Settings",
+   "url": null,
+   "doc_view": "List"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Reports",
+   "hidden": 0,
+   "link_count": 8
+  },
+  {
+   "type": "Link",
+   "label": "Outstanding Fees",
+   "link_type": "Report",
+   "link_to": "Outstanding Fees",
+   "is_query_report": 1,
+   "onboard": 0,
+   "hidden": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Collection Summary",
+   "link_type": "Report",
+   "link_to": "Collection Summary",
+   "is_query_report": 1,
+   "onboard": 0,
+   "hidden": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Admission Conversion",
+   "link_type": "Report",
+   "link_to": "Admission Conversion",
+   "is_query_report": 1,
+   "onboard": 0,
+   "hidden": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Counsellor Performance",
+   "link_type": "Report",
+   "link_to": "Counsellor Performance",
+   "is_query_report": 1,
+   "onboard": 0,
+   "hidden": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Course Popularity",
+   "link_type": "Report",
+   "link_to": "Course Popularity",
+   "is_query_report": 1,
+   "onboard": 0,
+   "hidden": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Attendance Shortage",
+   "link_type": "Report",
+   "link_to": "Attendance Shortage",
+   "is_query_report": 1,
+   "onboard": 0,
+   "hidden": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Branch Comparison",
+   "link_type": "Report",
+   "link_to": "Branch Comparison",
+   "is_query_report": 1,
+   "onboard": 0,
+   "hidden": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Placement Outcomes",
+   "link_type": "Report",
+   "link_to": "Placement Outcomes",
+   "is_query_report": 1,
+   "onboard": 0,
+   "hidden": 0,
+   "dependencies": ""
+  }
+ ],
+ "roles": [
+  {
+   "role": "Institute Admin"
+  },
+  {
+   "role": "Institute Director"
+  },
+  {
+   "role": "Institute Principal"
+  },
+  {
+   "role": "Admission Counsellor"
+  },
+  {
+   "role": "Institute Accountant"
+  },
+  {
+   "role": "Institute Trainer"
+  },
+  {
+   "role": "Institute HR Manager"
+  },
+  {
+   "role": "Placement Officer"
+  }
+ ]
+}

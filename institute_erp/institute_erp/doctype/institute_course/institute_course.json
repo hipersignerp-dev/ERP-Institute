@@ -1,0 +1,208 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Course",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "course_name",
+   "label": "Course Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "course_code",
+   "label": "Course Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "category",
+   "label": "Category",
+   "fieldtype": "Select",
+   "options": "Logistics\nIT & Software\nBusiness\nAccounting\nDesign\nLanguage",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Active\nInactive",
+   "default": "Active",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "col_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "duration",
+   "label": "Duration",
+   "fieldtype": "Data",
+   "description": "e.g. 6 Months"
+  },
+  {
+   "fieldname": "total_hours",
+   "label": "Total Hours",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "mode",
+   "label": "Mode",
+   "fieldtype": "Select",
+   "options": "Classroom\nHybrid\nOnline",
+   "default": "Classroom"
+  },
+  {
+   "fieldname": "certificate_type",
+   "label": "Certificate Type",
+   "fieldtype": "Select",
+   "options": "Certificate\nDiploma",
+   "default": "Certificate"
+  },
+  {
+   "fieldname": "sec_9",
+   "fieldtype": "Section Break",
+   "label": "Fee Structure"
+  },
+  {
+   "fieldname": "course_fee",
+   "label": "Course Fee",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "admission_fee",
+   "label": "Admission Fee",
+   "fieldtype": "Currency",
+   "default": 3000
+  },
+  {
+   "fieldname": "registration_fee",
+   "label": "Registration Fee",
+   "fieldtype": "Currency",
+   "default": 1500
+  },
+  {
+   "fieldname": "col_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exam_fee",
+   "label": "Exam Fee",
+   "fieldtype": "Currency",
+   "default": 2000
+  },
+  {
+   "fieldname": "total_payable",
+   "label": "Total Payable at Admission",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "description": "Course + admission + registration fee (exam fee is billed with the exam)"
+  },
+  {
+   "fieldname": "sec_11",
+   "fieldtype": "Section Break",
+   "label": "Syllabus"
+  },
+  {
+   "fieldname": "modules",
+   "label": "Modules",
+   "fieldtype": "Table",
+   "options": "Institute Course Module"
+  },
+  {
+   "fieldname": "description",
+   "label": "Description",
+   "fieldtype": "Text Editor"
+  }
+ ],
+ "istable": 0,
+ "issingle": 0,
+ "is_submittable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Director",
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Institute Principal",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Admission Counsellor",
+   "read": 1
+  },
+  {
+   "role": "Institute Accountant",
+   "read": 1
+  },
+  {
+   "role": "Institute Trainer",
+   "read": 1
+  },
+  {
+   "role": "Placement Officer",
+   "read": 1
+  },
+  {
+   "role": "Institute Student",
+   "read": 1
+  },
+  {
+   "role": "Institute Parent",
+   "read": 1
+  }
+ ],
+ "autoname": "field:course_code",
+ "title_field": "course_name",
+ "search_fields": "course_name,category",
+ "show_title_field_in_link": 1,
+ "field_order": [
+  "course_name",
+  "course_code",
+  "category",
+  "status",
+  "col_8",
+  "duration",
+  "total_hours",
+  "mode",
+  "certificate_type",
+  "sec_9",
+  "course_fee",
+  "admission_fee",
+  "registration_fee",
+  "col_10",
+  "exam_fee",
+  "total_payable",
+  "sec_11",
+  "modules",
+  "description"
+ ]
+}

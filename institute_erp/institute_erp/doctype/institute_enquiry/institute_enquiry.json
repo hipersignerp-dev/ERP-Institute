@@ -1,0 +1,253 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Enquiry",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "student_name",
+   "label": "Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "mobile",
+   "label": "Mobile",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "Phone"
+  },
+  {
+   "fieldname": "email",
+   "label": "Email",
+   "fieldtype": "Data",
+   "options": "Email"
+  },
+  {
+   "fieldname": "stage",
+   "label": "Stage",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "New Enquiry",
+   "options": "New Enquiry\nContacted\nCounselling Scheduled\nCounselling Completed\nInterested\nApplication Submitted\nAdmission Pending\nAdmitted\nNot Interested"
+  },
+  {
+   "fieldname": "priority",
+   "label": "Priority",
+   "fieldtype": "Select",
+   "options": "High\nMedium\nLow",
+   "default": "Medium",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "col_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "course",
+   "label": "Interested Course",
+   "fieldtype": "Link",
+   "options": "Institute Course",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "course_name",
+   "label": "Course Name",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "fetch_from": "course.course_name"
+  },
+  {
+   "fieldname": "branch",
+   "label": "Preferred Branch",
+   "fieldtype": "Link",
+   "options": "Institute Branch",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Institute (Company)",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1,
+   "fetch_from": "branch.company"
+  },
+  {
+   "fieldname": "source",
+   "label": "Lead Source",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "options": "Website\nFacebook\nInstagram\nWhatsApp\nGoogle Ads\nPhone Call\nWalk-in\nReferral\nCampaign"
+  },
+  {
+   "fieldname": "sec_23",
+   "fieldtype": "Section Break",
+   "label": "Counselling"
+  },
+  {
+   "fieldname": "counsellor",
+   "label": "Counsellor",
+   "fieldtype": "Link",
+   "options": "User",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "enquiry_date",
+   "label": "Enquiry Date",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "next_followup",
+   "label": "Next Follow-up",
+   "fieldtype": "Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col_24",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "qualification",
+   "label": "Qualification",
+   "fieldtype": "Select",
+   "options": "\nPlus Two\nB.Com\nB.A\nB.Sc\nBBA\nDiploma\nITI\nB.Tech\nM.Com\nSSLC"
+  },
+  {
+   "fieldname": "place",
+   "label": "Location",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "sec_25",
+   "fieldtype": "Section Break",
+   "label": "Notes & Conversion"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "admission",
+   "label": "Admission",
+   "fieldtype": "Link",
+   "options": "Institute Admission",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sec_26",
+   "fieldtype": "Section Break",
+   "label": "Activity"
+  },
+  {
+   "fieldname": "activities",
+   "label": "Activity Timeline",
+   "fieldtype": "Table",
+   "options": "Institute Enquiry Activity"
+  }
+ ],
+ "istable": 0,
+ "issingle": 0,
+ "is_submittable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Institute Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Institute Director",
+   "read": 1,
+   "write": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Institute Principal",
+   "read": 1,
+   "write": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Admission Counsellor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "autoname": "ENQ-.#####",
+ "title_field": "student_name",
+ "search_fields": "student_name,mobile,course_name",
+ "show_title_field_in_link": 1,
+ "field_order": [
+  "student_name",
+  "mobile",
+  "email",
+  "stage",
+  "priority",
+  "col_22",
+  "course",
+  "course_name",
+  "branch",
+  "company",
+  "source",
+  "sec_23",
+  "counsellor",
+  "enquiry_date",
+  "next_followup",
+  "col_24",
+  "qualification",
+  "place",
+  "sec_25",
+  "notes",
+  "admission",
+  "sec_26",
+  "activities"
+ ]
+}

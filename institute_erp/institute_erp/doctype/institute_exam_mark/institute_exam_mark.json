@@ -1,0 +1,68 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Exam Mark",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "student",
+   "label": "Student",
+   "fieldtype": "Link",
+   "options": "Institute Student",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "student_name",
+   "label": "Student Name",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "fetch_from": "student.student_name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "marks_obtained",
+   "label": "Marks",
+   "fieldtype": "Float",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "percentage",
+   "label": "Percentage",
+   "fieldtype": "Percent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "grade",
+   "label": "Grade",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "result",
+   "label": "Result",
+   "fieldtype": "Select",
+   "options": "\nPass\nFail",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "istable": 1,
+ "issingle": 0,
+ "is_submittable": 0,
+ "permissions": [],
+ "field_order": [
+  "student",
+  "student_name",
+  "marks_obtained",
+  "percentage",
+  "grade",
+  "result"
+ ]
+}

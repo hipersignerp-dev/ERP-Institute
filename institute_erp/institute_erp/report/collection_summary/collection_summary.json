@@ -1,0 +1,24 @@
+{
+ "doctype": "Report",
+ "name": "Collection Summary",
+ "report_name": "Collection Summary",
+ "ref_doctype": "Institute Fee Payment",
+ "report_type": "Query Report",
+ "is_standard": "Yes",
+ "module": "Institute ERP",
+ "query": "select date_format(p.payment_date,'%Y-%m') as `Month::90`, p.branch as `Branch:Link/Institute Branch:120`, p.mode as `Mode::110`, count(*) as `Receipts:Int:90`, sum(p.amount) as `Collected:Currency:130` from `tabInstitute Fee Payment` p where p.docstatus=1 group by 1,2,3 order by 1 desc,2",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Institute Admin"
+  },
+  {
+   "role": "Institute Director"
+  },
+  {
+   "role": "Institute Accountant"
+  }
+ ]
+}

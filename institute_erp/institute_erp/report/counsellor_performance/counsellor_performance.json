@@ -1,0 +1,24 @@
+{
+ "doctype": "Report",
+ "name": "Counsellor Performance",
+ "report_name": "Counsellor Performance",
+ "ref_doctype": "Institute Enquiry",
+ "report_type": "Query Report",
+ "is_standard": "Yes",
+ "module": "Institute ERP",
+ "query": "select e.counsellor as `Counsellor:Link/User:200`, count(*) as `Enquiries:Int:100`, sum(e.stage='Admitted') as `Admitted:Int:100`, round(sum(e.stage='Admitted')/count(*)*100,1) as `Conversion %:Percent:110` from `tabInstitute Enquiry` e group by e.counsellor order by 3 desc",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Institute Admin"
+  },
+  {
+   "role": "Institute Director"
+  },
+  {
+   "role": "Institute Principal"
+  }
+ ]
+}

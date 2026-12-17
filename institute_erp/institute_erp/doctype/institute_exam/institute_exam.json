@@ -1,0 +1,181 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Exam",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "exam_name",
+   "label": "Examination",
+   "fieldtype": "Select",
+   "options": "Module 1 Test\nMid-Term\nPractical\nFinal Exam",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "batch",
+   "label": "Batch",
+   "fieldtype": "Link",
+   "options": "Institute Batch",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "course",
+   "label": "Course",
+   "fieldtype": "Link",
+   "options": "Institute Course",
+   "read_only": 1,
+   "fetch_from": "batch.course"
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch",
+   "fieldtype": "Link",
+   "options": "Institute Branch",
+   "read_only": 1,
+   "fetch_from": "batch.branch",
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Institute (Company)",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1,
+   "fetch_from": "batch.company"
+  },
+  {
+   "fieldname": "col_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exam_date",
+   "label": "Exam Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "max_marks",
+   "label": "Max Marks",
+   "fieldtype": "Float",
+   "default": 100,
+   "reqd": 1
+  },
+  {
+   "fieldname": "pass_percentage",
+   "label": "Pass %",
+   "fieldtype": "Percent"
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "Amended From",
+   "fieldtype": "Link",
+   "options": "Institute Exam",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sec_19",
+   "fieldtype": "Section Break",
+   "label": "Marks Entry"
+  },
+  {
+   "fieldname": "marks",
+   "label": "Marks",
+   "fieldtype": "Table",
+   "options": "Institute Exam Mark"
+  }
+ ],
+ "istable": 0,
+ "issingle": 0,
+ "is_submittable": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Institute Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Institute Director",
+   "read": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Institute Principal",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Institute Trainer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Admission Counsellor",
+   "read": 1
+  }
+ ],
+ "autoname": "EXM-.#####",
+ "show_title_field_in_link": 0,
+ "field_order": [
+  "exam_name",
+  "batch",
+  "course",
+  "branch",
+  "company",
+  "col_18",
+  "exam_date",
+  "max_marks",
+  "pass_percentage",
+  "amended_from",
+  "sec_19",
+  "marks"
+ ]
+}

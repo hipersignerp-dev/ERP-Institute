@@ -1,0 +1,27 @@
+{
+ "doctype": "Report",
+ "name": "Placement Outcomes",
+ "report_name": "Placement Outcomes",
+ "ref_doctype": "Institute Placement",
+ "report_type": "Query Report",
+ "is_standard": "Yes",
+ "module": "Institute ERP",
+ "query": "select p.employer as `Employer:Link/Institute Placement Employer:200`, count(*) as `Applications:Int:100`, sum(p.stage='Placed') as `Placed:Int:80`, avg(case when p.stage='Placed' then p.package end) as `Avg Package:Currency:120` from `tabInstitute Placement` p group by p.employer order by 3 desc",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Institute Admin"
+  },
+  {
+   "role": "Institute Director"
+  },
+  {
+   "role": "Placement Officer"
+  },
+  {
+   "role": "Institute Principal"
+  }
+ ]
+}

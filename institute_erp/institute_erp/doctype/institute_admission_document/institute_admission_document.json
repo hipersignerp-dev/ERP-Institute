@@ -1,0 +1,43 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Admission Document",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "document_type",
+   "label": "Document",
+   "fieldtype": "Select",
+   "options": "Photograph\nID Proof\nPrevious Certificate\nAddress Proof\nAdmission Form",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "file",
+   "label": "File",
+   "fieldtype": "Attach",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "verified",
+   "label": "Verified",
+   "fieldtype": "Check",
+   "in_list_view": 1
+  }
+ ],
+ "istable": 1,
+ "issingle": 0,
+ "is_submittable": 0,
+ "permissions": [],
+ "field_order": [
+  "document_type",
+  "file",
+  "verified"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "doctype": "Report",
+ "name": "Attendance Shortage",
+ "report_name": "Attendance Shortage",
+ "ref_doctype": "Institute Student",
+ "report_type": "Query Report",
+ "is_standard": "Yes",
+ "module": "Institute ERP",
+ "query": "select s.name as `Student:Link/Institute Student:110`, s.student_name as `Name::170`, s.batch as `Batch:Link/Institute Batch:130`, s.branch as `Branch:Link/Institute Branch:110`, s.attendance_percent as `Attendance %:Percent:110` from `tabInstitute Student` s where s.status='Active' and s.attendance_percent < (select coalesce(nullif(value,''),75) from tabSingles where doctype='Institute Settings' and field='attendance_threshold') order by 5",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Institute Admin"
+  },
+  {
+   "role": "Institute Director"
+  },
+  {
+   "role": "Institute Principal"
+  },
+  {
+   "role": "Institute Trainer"
+  }
+ ]
+}

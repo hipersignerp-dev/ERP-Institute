@@ -1,0 +1,43 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Enquiry Activity",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "activity",
+   "label": "Activity",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "activity_date",
+   "label": "Date",
+   "fieldtype": "Date",
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "by_user",
+   "label": "By",
+   "fieldtype": "Link",
+   "options": "User",
+   "in_list_view": 1
+  }
+ ],
+ "istable": 1,
+ "issingle": 0,
+ "is_submittable": 0,
+ "permissions": [],
+ "field_order": [
+  "activity",
+  "activity_date",
+  "by_user"
+ ]
+}

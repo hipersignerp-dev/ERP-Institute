@@ -1,0 +1,152 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Communication Log",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "channel",
+   "label": "Channel",
+   "fieldtype": "Select",
+   "options": "WhatsApp\nSMS\nEmail\nIn-app",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "direction",
+   "label": "Direction",
+   "fieldtype": "Select",
+   "options": "Outbound\nInbound",
+   "default": "Outbound"
+  },
+  {
+   "fieldname": "student",
+   "label": "Student",
+   "fieldtype": "Link",
+   "options": "Institute Student",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "enquiry",
+   "label": "Enquiry",
+   "fieldtype": "Link",
+   "options": "Institute Enquiry"
+  },
+  {
+   "fieldname": "mobile",
+   "label": "Mobile / Email",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch",
+   "fieldtype": "Link",
+   "options": "Institute Branch",
+   "search_index": 1
+  },
+  {
+   "fieldname": "col_48",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Queued\nSent\nFailed\nProvider Not Configured",
+   "default": "Queued",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sent_on",
+   "label": "Sent On",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "provider_response",
+   "label": "Provider Response",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_49",
+   "fieldtype": "Section Break",
+   "label": "Message"
+  },
+  {
+   "fieldname": "message",
+   "label": "Message",
+   "fieldtype": "Text",
+   "reqd": 1
+  }
+ ],
+ "istable": 0,
+ "issingle": 0,
+ "is_submittable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Director",
+   "read": 1
+  },
+  {
+   "role": "Institute Principal",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Admission Counsellor",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Institute Accountant",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Institute Trainer",
+   "read": 1,
+   "create": 1
+  }
+ ],
+ "autoname": "COM-.#####",
+ "show_title_field_in_link": 0,
+ "field_order": [
+  "channel",
+  "direction",
+  "student",
+  "enquiry",
+  "mobile",
+  "branch",
+  "col_48",
+  "status",
+  "sent_on",
+  "provider_response",
+  "sec_49",
+  "message"
+ ]
+}

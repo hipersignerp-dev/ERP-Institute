@@ -1,0 +1,12 @@
+{
+ "doctype": "Print Format",
+ "name": "Institute Fee Receipt",
+ "doc_type": "Institute Fee Payment",
+ "module": "Institute ERP",
+ "standard": "Yes",
+ "custom_format": 1,
+ "print_format_type": "Jinja",
+ "html": "<div style=\"font-family:Inter,Arial,sans-serif;max-width:640px;margin:auto;border:1px solid #ddd;border-radius:10px;padding:24px\">\n<div style=\"display:flex;justify-content:space-between;border-bottom:2px solid #1E1B4B;padding-bottom:12px;margin-bottom:14px\">\n<div><div style=\"font-size:18px;font-weight:800\">{{ frappe.db.get_single_value('Institute Settings','institute_name') }}</div>\n<div style=\"color:#6B6B86;font-size:12px\">{{ frappe.db.get_value('Institute Branch', doc.branch, 'branch_name') }}</div></div>\n<div style=\"text-align:right\"><b>RECEIPT</b><div style=\"font-size:12px;color:#6B6B86\">{{ doc.name }}{% if doc.docstatus == 2 %} (CANCELLED){% endif %}</div></div></div>\n<table style=\"width:100%;font-size:13px\"><tr><td>Student</td><td><b>{{ doc.student_name }}</b> ({{ doc.student }})</td></tr>\n<tr><td>Course</td><td>{{ doc.course_name }}</td></tr><tr><td>Date</td><td>{{ frappe.format(doc.payment_date, {'fieldtype':'Date'}) }}</td></tr>\n<tr><td>Mode / Type</td><td>{{ doc.mode }} / {{ doc.payment_type }}</td></tr>{% if doc.reference_no %}<tr><td>Reference</td><td>{{ doc.reference_no }}</td></tr>{% endif %}</table>\n<div style=\"margin-top:16px;padding:14px;background:#ECF1FF;border-radius:9px;display:flex;justify-content:space-between\"><b>Amount Paid</b><b style=\"font-size:20px;color:#2563EB\">{{ doc.get_formatted('amount') }}</b></div>\n<table style=\"width:100%;margin-top:14px;font-size:13px\"><tr><td>Balance before</td><td style=\"text-align:right\">{{ doc.get_formatted('balance_before') }}</td></tr>\n<tr><td>Balance after</td><td style=\"text-align:right\"><b>{{ doc.get_formatted('balance_after') }}</b></td></tr></table></div>",
+ "default_print_language": "en",
+ "disabled": 0
+}

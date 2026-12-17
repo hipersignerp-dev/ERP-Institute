@@ -1,0 +1,126 @@
+{
+ "doctype": "DocType",
+ "name": "Institute Assignment",
+ "module": "Institute ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [
+  {
+   "fieldname": "title",
+   "label": "Title",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "batch",
+   "label": "Batch",
+   "fieldtype": "Link",
+   "options": "Institute Batch",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch",
+   "fieldtype": "Link",
+   "options": "Institute Branch",
+   "read_only": 1,
+   "fetch_from": "batch.branch",
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Institute (Company)",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1,
+   "fetch_from": "batch.company"
+  },
+  {
+   "fieldname": "due_date",
+   "label": "Due Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "max_marks",
+   "label": "Max Marks",
+   "fieldtype": "Float",
+   "default": 100
+  },
+  {
+   "fieldname": "sec_21",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "description",
+   "label": "Instructions",
+   "fieldtype": "Text Editor"
+  },
+  {
+   "fieldname": "submissions",
+   "label": "Submissions",
+   "fieldtype": "Table",
+   "options": "Institute Assignment Submission"
+  }
+ ],
+ "istable": 0,
+ "issingle": 0,
+ "is_submittable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Principal",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Trainer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Institute Director",
+   "read": 1
+  }
+ ],
+ "autoname": "ASG-.#####",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "field_order": [
+  "title",
+  "batch",
+  "branch",
+  "company",
+  "due_date",
+  "max_marks",
+  "sec_21",
+  "description",
+  "submissions"
+ ]
+}
