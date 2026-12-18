@@ -1248,14 +1248,25 @@ function _errText(j) {
   } catch (e) { }
   return 'Request failed';
 }
-async function api(method, args, opts) {
+/* The CSRF token is taken from the live session (a GET call is never CSRF checked), so a cached page can never carry a stale one. */
+async function _freshSession() {
+  const r = await fetch(API_BASE + 'me', { method: 'GET', credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+  let j = {}; try { j = await r.json(); } catch (e) { }
+  if (r.status === 401 || r.status === 403 || (j.exc_type && /Authentication|Permission|Session/i.test(j.exc_type))) { location.href = '/login?redirect-to=/institute-erp'; throw new Error('Session expired'); }
+  if (!r.ok || !j.message) throw new Error(_errText(j));
+  if (j.message.csrf_token) window.CSRF_TOKEN = j.message.csrf_token;
+  return j.message;
+}
+async function api(method, args, opts, _retried) {
   opts = opts || {};
+  if (!window.CSRF_TOKEN && method !== 'me') { try { await _freshSession(); } catch (e) { } }
   const r = await fetch(API_BASE + method, {
     method: 'POST', credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json', 'X-Frappe-CSRF-Token': _csrf(), 'Accept': 'application/json' },
     body: JSON.stringify(args || {})
   });
   let j = {}; try { j = await r.json(); } catch (e) { }
+  if (!_retried && (j.exc_type === 'CSRFTokenError' || /Invalid Request/i.test(JSON.stringify(j)) && r.status === 400)) { await _freshSession(); return api(method, args, opts, true); }
   if (r.status === 401 || r.status === 403 && /login|session/i.test(JSON.stringify(j))) { location.href = '/login?redirect-to=/institute-erp'; throw new Error('Session expired'); }
   if (!r.ok) { const t = _errText(j); if (!opts.quiet) toast('Could not complete', t, 'err'); throw new Error(t); }
   return j.message;
@@ -1317,10 +1328,12 @@ renderSidebar = function () {
 async function boot() {
   try {
     document.documentElement.dataset.theme = STATE.theme;
-    ME = await api('me', {}, { quiet: true });
+    ME = await _freshSession();
     await refresh(false);
     $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
     STATE.route = ['Student', 'Parent'].includes(ME.role) ? 'myportal' : 'dashboard';
+    const _deep = _navParse(); if (_deep) { STATE.route = _deep.route; STATE.params = _deep.params; }
+    history.replaceState({ inst: 1, route: STATE.route, params: STATE.params || {}, depth: 0 }, '', _navUrl(STATE.route, STATE.params));
     renderShell(); renderRoute();
     if (!DB.branches.length && ['Institute Admin', 'Director'].includes(ME.role))
       setTimeout(() => toast('Set up your institute', 'No branches yet. Open Settings → Branches to add the first one, then courses and batches.', 'info'), 600);
@@ -1747,16 +1760,65 @@ function renderTimetable() {
 /* global search: tolerate empty fields */
 const _openSearch0 = openSearch; openSearch = function () { try { _openSearch0(); } catch (e) { } };
 
+/* ---------------- navigation: browser Back / Forward, deep links, in-app Back button ---------------- */
+const _navBase = go;
+let _navDepth = 0;
+function _navUrl(r, p) { return '/institute-erp#/' + r + (p && p.id ? '/' + encodeURIComponent(p.id) : ''); }
+function _navParse() {
+  const m = (location.hash || '').match(/^#\/([A-Za-z]+)(?:\/(.+))?$/);
+  if (!m) return null;
+  const r = m[1], id = m[2] ? decodeURIComponent(m[2]) : null;
+  if (r === 'studentDetail') return id ? { route: r, params: { id } } : null;
+  const n = NAV.find(x => x.k === r);
+  return n && canSee(n) ? { route: r, params: {} } : null;
+}
+go = function (r, p, opts) {
+  const before = STATE.route + '|' + JSON.stringify(STATE.params || {});
+  _navBase(r, p);
+  if (STATE.route !== r) return;
+  if (opts && opts.noPush) return;
+  if (before === STATE.route + '|' + JSON.stringify(STATE.params || {})) return;
+  _navDepth++;
+  history.pushState({ inst: 1, route: r, params: p || {}, depth: _navDepth }, '', _navUrl(r, p));
+  renderTopbar();
+};
+function goBack() {
+  if (_navDepth > 0) history.back();
+  else go(['Student', 'Parent'].includes(ME.role) ? 'myportal' : 'dashboard');
+}
+window.addEventListener('popstate', (e) => {
+  try { closeModal(); } catch (x) { }
+  let t = e.state && e.state.inst ? { route: e.state.route, params: e.state.params || {} } : _navParse();
+  _navDepth = e.state && e.state.inst ? (e.state.depth || 0) : 0;
+  if (!t) t = { route: ['Student', 'Parent'].includes(ME.role) ? 'myportal' : 'dashboard', params: {} };
+  go(t.route, t.params, { noPush: true });
+  renderTopbar();
+});
+/* visible Back button in the top bar on every page except the first one */
+const _renderTopbar0 = renderTopbar;
+renderTopbar = function () {
+  _renderTopbar0();
+  const tb = $('#topbar'); if (!tb || tb.querySelector('.nav-back')) return;
+  const home = ['Student', 'Parent'].includes(ME.role) ? 'myportal' : 'dashboard';
+  if (STATE.route === home && _navDepth === 0) return;
+  const b = document.createElement('button');
+  b.className = 'icon-btn nav-back'; b.title = 'Back'; b.setAttribute('aria-label', 'Back');
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+  b.onclick = goBack;
+  const hb = tb.querySelector('#hamburger');
+  tb.insertBefore(b, hb ? hb.nextSibling : tb.firstChild);
+};
+
 boot();
 
 function exportDT(id){const d=window._dts[id];if(!d)return;const rows=d.compute();const t=document.createElement('div');
   const cols=d.cfg.columns.filter(c=>c.label);
   const body=rows.map(r=>cols.map(c=>{t.innerHTML=c.render(r);return t.textContent.replace(/\s+/g,' ').trim();}));
   downloadCSV('export',[cols.map(c=>c.label)].concat(body));}
-const _go0=go;go=function(r,p){const n=NAV.find(x=>x.k===r);
+const _go0=go;go=function(r,p,o){const n=NAV.find(x=>x.k===r);
   if(n&&!canSee(n)){return toast('Not available','Your role cannot open this module','err');}
   if(r==='studentDetail'&&['Student','Parent'].includes(ME.role)){return;}
-  _go0(r,p);};
+  _go0(r,p,o);};
 
 </script>
 </body>

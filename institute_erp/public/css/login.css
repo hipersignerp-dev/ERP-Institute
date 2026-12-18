@@ -1,0 +1,31 @@
+/* Institute ERP: premium sign-in page (same look as the workspace). Loaded on the website /login page only via login.js */
+body.inst-login{background:#F5F6FB;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.inst-login .navbar,body.inst-login footer,body.inst-login .web-footer{display:none!important}
+body.inst-login #page-login,body.inst-login .page-content-wrapper,body.inst-login main{padding:0!important;margin:0!important;max-width:none!important}
+body.inst-login .page_content,body.inst-login .for-login{min-height:100vh}
+.inst-shell{position:fixed;inset:0;display:flex;z-index:0;background:#fff}
+.inst-hero{flex:1;position:relative;overflow:hidden;background:#140F33;color:#fff;padding:60px;display:flex;flex-direction:column;justify-content:space-between}
+.inst-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 15% 10%,rgba(124,58,237,.55),transparent 60%),radial-gradient(800px 600px at 90% 90%,rgba(37,99,235,.5),transparent 55%),linear-gradient(135deg,#1b1247,#0d0a24)}
+.inst-hero>*{position:relative;z-index:1}
+.inst-hero h1{font-size:40px;font-weight:800;line-height:1.08;margin:0 0 18px;color:#fff}
+.inst-hero p{opacity:.8;font-size:15.5px;max-width:440px;line-height:1.6;color:#fff}
+.inst-brand{display:flex;align-items:center;gap:12px;margin-bottom:40px;font-size:20px;font-weight:800}
+.inst-brand i{width:42px;height:42px;border-radius:30%;background:linear-gradient(135deg,#7C3AED,#2563EB);display:flex;align-items:center;justify-content:center}
+.inst-feat{display:flex;gap:11px;align-items:center;margin-top:16px;font-size:14px;opacity:.95}
+.inst-feat b{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:13px}
+.inst-foot{opacity:.6;font-size:12.5px}
+.inst-side{width:500px;max-width:100%;background:#fff}
+@media(max-width:880px){.inst-hero{display:none}.inst-side{width:100%}}
+/* the real Frappe login form sits on the right. Selectors are structural so they work on Frappe v15 and v16 login markup */
+body.inst-login main,body.inst-login .page-content-wrapper>main,body.inst-login .for-login{position:fixed!important;top:0;right:0;bottom:0;left:auto;width:500px;max-width:100%;z-index:2;background:#fff!important;display:flex!important;flex-direction:column;justify-content:center;align-items:stretch;padding:52px!important;overflow-y:auto;margin:0!important;box-shadow:none!important;border:0!important}
+body.inst-login main>*{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;box-shadow:none!important;border:0!important;background:transparent!important}
+body.inst-login main h4,body.inst-login main h3,body.inst-login .page-card-head h4{font-size:25px!important;font-weight:700!important;color:#14122B!important;margin:0 0 5px!important;text-align:left!important}
+body.inst-login main img,body.inst-login main svg.app-logo,body.inst-login .page-card-head .app-logo{max-height:34px;margin-bottom:18px}
+body.inst-login main p{color:#6B6B86}
+body.inst-login .inst-sub{color:#6B6B86;margin-bottom:22px}
+body.inst-login input.form-control,body.inst-login main input[type=text],body.inst-login main input[type=email],body.inst-login main input[type=password]{height:44px;border-radius:11px!important;border:1px solid #E2E2EE!important;background:#fff!important;box-shadow:none!important}
+body.inst-login input:focus{border-color:#7C3AED!important;box-shadow:0 0 0 3px rgba(124,58,237,.15)!important;outline:0}
+body.inst-login main .btn-primary,body.inst-login main .btn-login,body.inst-login main button[type=submit]{background:linear-gradient(135deg,#7C3AED 0%,#5B37E0 45%,#2563EB 100%)!important;border:0!important;border-radius:11px!important;height:44px;font-weight:600;box-shadow:0 8px 18px -8px rgba(91,55,224,.7)!important;color:#fff!important}
+body.inst-login main a{color:#6D28D9}
+body.inst-login .social-logins{display:none}
+@media(max-width:880px){body.inst-login main,body.inst-login .for-login{width:100%;padding:28px!important}}

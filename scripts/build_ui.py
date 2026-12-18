@@ -172,10 +172,10 @@ function exportDT(id){const d=window._dts[id];if(!d)return;const rows=d.compute(
   const cols=d.cfg.columns.filter(c=>c.label);
   const body=rows.map(r=>cols.map(c=>{t.innerHTML=c.render(r);return t.textContent.replace(/\\s+/g,' ').trim();}));
   downloadCSV('export',[cols.map(c=>c.label)].concat(body));}
-const _go0=go;go=function(r,p){const n=NAV.find(x=>x.k===r);
+const _go0=go;go=function(r,p,o){const n=NAV.find(x=>x.k===r);
   if(n&&!canSee(n)){return toast('Not available','Your role cannot open this module','err');}
   if(r==='studentDetail'&&['Student','Parent'].includes(ME.role)){return;}
-  _go0(r,p);};
+  _go0(r,p,o);};
 """
 rep("</script>\n</body>", "</script>\n<script>\n" + adapter.replace("'use strict';", "").replace("\\", "\\\\") .replace("\\\\", "\\") + extra + "\n</script>\n</body>")
 

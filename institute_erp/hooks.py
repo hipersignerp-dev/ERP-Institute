@@ -46,3 +46,27 @@ add_to_apps_screen = [
         "route": "/institute-erp",
     }
 ]
+
+
+# ---- keep users inside the Institute workspace (no standard ERPNext screens) ----
+app_include_js = "/assets/institute_erp/js/desk_redirect.js"
+web_include_js = "/assets/institute_erp/js/login.js"
+
+# Desk routes of the Institute workspace forward (server side, no flash) to the full-screen workspace
+website_redirects = [
+    {"source": r"(desk|app)/institute-erp(-home)?", "target": "/institute-erp"},
+]
+
+# Institute roles land in the workspace after sign-in
+role_home_page = {
+    "Institute Admin": "institute-erp",
+    "Institute Director": "institute-erp",
+    "Institute Principal": "institute-erp",
+    "Admission Counsellor": "institute-erp",
+    "Institute Accountant": "institute-erp",
+    "Institute Trainer": "institute-erp",
+    "Institute HR Manager": "institute-erp",
+    "Placement Officer": "institute-erp",
+    "Institute Student": "institute-erp",
+    "Institute Parent": "institute-erp",
+}
